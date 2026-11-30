@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 /******************************************************************************
  *  BruteCollinearPoints.java                         *** STUDENT FILE ***
  *
@@ -41,6 +43,21 @@ public class BruteCollinearPoints {
      */
     public BruteCollinearPoints(Point[] points) {
         // TODO
+        Point[] pc = new Point[points.length];
+        for(int i=0;i< points.length;i++){
+            pc[i]=points[i];
+        }
+        for(int i=0;i< points.length;i++){
+            for(int j=0;j< points.length;j++){
+                for(int k=0;k< points.length;k++){
+                    for(int l=0;l< points.length;l++){
+                        //Continue
+                    }
+                }
+            }
+        }
+
+
     }
 
     /**
