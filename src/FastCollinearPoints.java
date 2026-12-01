@@ -1,3 +1,7 @@
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+
 /******************************************************************************
  *  FastCollinearPoints.java                          *** STUDENT FILE ***
  *
@@ -44,7 +48,7 @@
 public class FastCollinearPoints {
 
     // TODO: add your instance variables here
-
+    ArrayList<LineSegment> found = new ArrayList<LineSegment>();
     /**
      * Finds all maximal line segments containing 4 or more points.
      *
@@ -54,6 +58,27 @@ public class FastCollinearPoints {
      */
     public FastCollinearPoints(Point[] points) {
         // TODO
+        if(points == null){throw new IllegalArgumentException("points is null");}
+        Point[] pc = new Point[points.length];
+        for(int i=0;i< points.length;i++){
+            if(points[i]==null){throw new IllegalArgumentException("some point is null");}
+            pc[i]=points[i];
+        }
+        for(int i=0;i< points.length;i++) {
+            for (int j = 0; j < points.length; j++) {
+                if (i != j && points[i].compareTo(points[j]) == 0) {
+                    throw new IllegalArgumentException("Repeated Points");
+                }
+            }
+        }
+        Arrays.sort(pc);
+        Point[] pcc = pc.clone();
+        for(int i=0;i< pc.length;i++) {
+            Point p = pc[i];
+            Arrays.sort(pcc,p.slopeOrder());
+
+        }
+
     }
 
     /**
@@ -61,7 +86,7 @@ public class FastCollinearPoints {
      */
     public int numberOfSegments() {
         // TODO: replace this line with your code
-        return 0;
+        return found.size();
     }
 
     /**
@@ -69,6 +94,10 @@ public class FastCollinearPoints {
      */
     public LineSegment[] segments() {
         // TODO: replace this line with your code
-        return new LineSegment[0];
+        LineSegment[] arr = new LineSegment[found.size()];
+        for(int i =0;i<found.size();i++){
+            arr[i] = found.get(i);
+        }
+        return arr;
     }
 }
