@@ -76,7 +76,13 @@ public class FastCollinearPoints {
         for(int i=0;i< pc.length;i++) {
             Point p = pc[i];
             Arrays.sort(pcc,p.slopeOrder());
-
+            for(int j=0;j<pcc.length;j++){
+                double sl = p.slopeTo(pcc[j]);
+                int k=0;
+                while(k<pcc.length&&Double.compare(p.slopeTo(pcc[j]),p.slopeTo(pcc[k]))==0){
+                    k++;
+                }
+            }
         }
 
     }
